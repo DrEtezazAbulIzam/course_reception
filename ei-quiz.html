@@ -37,6 +37,9 @@ button{font:inherit;color:inherit;cursor:pointer}
 .m .t{flex:1;height:14px;background:var(--line);border-radius:9px;overflow:hidden;margin:0 10px}
 .m .t i{display:block;height:100%;background:var(--teal);border-radius:9px;transition:width .8s}
 .m .v{color:var(--mute);white-space:nowrap;direction:ltr}
+.name{width:100%;font:inherit;padding:12px 14px;border:2px solid var(--line);border-radius:14px;background:#fff;color:var(--ink)}
+.err{color:var(--coral);font-size:14px;margin-top:6px;min-height:1em}
+.wa{background:#1f8f4e}
 .ticket.bare{background:none;box-shadow:none;padding:0}.ticket.bare::before,.ticket.bare::after{display:none}
 @media(max-width:520px){.m{flex-wrap:wrap}.m .n{width:100%}.m .t{margin-right:0}}
 </style>
@@ -72,13 +75,15 @@ var Q=[
 {a:4,q:"شخص مُتَّصِل معصّب بخصوص فاتورة، وأول ما رديتي قال: «هي رابع مرة بتصل، وكل مرة بتحوّلوني لحدا!». شو بتعمل؟",o:[
 ["بحوّله عالمحاسبة لأنو هي الجهة المسؤولة",0],["بعتذر وباخد رقمه، وبقلّه رح يتصلوا فيه",0],["بعتذر إنو تحوّل كذا مرة، بفهم مشكلته، وبشرحها أنا للمحاسبة قبل ما وصّله فيهن",1],["بوضّحله بلطف إنو الفواتير مو من اختصاص الاستقبال",0]]}
 ];
-var MAXA=20, app=document.getElementById('app'), i=0, ans=[], order=[];
+var WA=''; /* رقم واتساب المدرب بالصيغة الدولية بدون + مثل 9639xxxxxxxx */
+var MAXA=20, app=document.getElementById('app'), i=0, ans=[], order=[], who='';
 function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
 function shuffle(a){a=a.slice();for(var k=a.length-1;k>0;k--){var j=Math.floor(Math.random()*(k+1));var t=a[k];a[k]=a[j];a[j]=t;}return a;}
 function intro(){
   app.className='ticket bare';
-  app.innerHTML='<button class="btn" id="go">يلّا نبلّش</button>';
-  document.getElementById('go').onclick=function(){i=0;ans=Q.map(function(){return null;});order=Q.map(function(q){return shuffle(q.o.map(function(_,k){return k;}));});app.className='ticket';show();};
+  app.innerHTML='<label for="nm" style="display:block;font-weight:700;margin-bottom:6px">اسمك</label><input class="name" id="nm" autocomplete="name" value="'+esc(who)+'"><div class="err" id="er"></div><button class="btn" id="go">يلّا نبلّش</button>';
+  var nm=document.getElementById('nm');nm.oninput=function(){document.getElementById('er').textContent='';};
+  document.getElementById('go').onclick=function(){who=nm.value.replace(/^\s+|\s+$/g,'');if(!who){document.getElementById('er').textContent='اكتب اسمك أول';nm.focus();return;}i=0;ans=Q.map(function(){return null;});order=Q.map(function(q){return shuffle(q.o.map(function(_,k){return k;}));});app.className='ticket';show();};
 }
 function show(){
   var it=Q[i], h='<div class="tophead"><span class="num">موقف '+(i+1)+' من '+Q.length+'</span></div>';
@@ -102,7 +107,10 @@ function result(){
   var tot=score.reduce(function(a,b){return a+b;},0), h='<div class="tophead"><span class="num">بطاقة النتيجة</span><span class="tag">خلصت ✓</span></div>';
   h+='<div class="score">'+tot+'<small> / '+(Q.length*10)+'</small></div><div class="level">درجة الذكاء العاطفي</div><div class="meters">';
   AREAS.forEach(function(a,j){h+='<div class="m"><span class="n">'+a+'</span><span class="t"><i style="width:0" data-w="'+(score[j]/MAXA*100)+'"></i></span><span class="v">'+score[j]+' / 20</span></div>';});
-  app.innerHTML=h+'</div><button class="btn" id="again">العب من جديد</button>';
+  app.innerHTML=h+'</div><button class="btn wa" id="send">ابعت نتيجتي عالواتساب</button> <button class="back" id="again">العب من جديد</button>';
+  var msg='اختبار الذكاء العاطفي\nالاسم: '+who+'\nالمجموع: '+tot+' / '+(Q.length*10);
+  AREAS.forEach(function(a,j){msg+='\n'+a+': '+score[j]+' / 20';});
+  document.getElementById('send').onclick=function(){window.location.href='https://wa.me/'+WA+'?text='+encodeURIComponent(msg);};
   setTimeout(function(){Array.prototype.forEach.call(app.querySelectorAll('.m i'),function(x){x.style.width=x.getAttribute('data-w')+'%';});},50);
   document.getElementById('again').onclick=intro;
   window.scrollTo(0,0);
