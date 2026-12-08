@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>اختبر ذكاءك العاطفي</title>
+<style>
+:root{--bg:#f4efe6;--card:#ffffff;--ink:#10292b;--mute:#5b6b69;--teal:#0f5257;--coral:#d9482b;--line:#e3dccd;--soft:#eaf3f1}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Tahoma,"Segoe UI",Arial,sans-serif;overflow-x:hidden}
+.wrap{max-width:680px;margin:0 auto;padding:28px 16px 48px}
+h1{font-size:34px;line-height:1.2;margin:0 0 10px;color:var(--teal)}
+.lead{color:var(--mute);margin:0 0 22px}
+.ticket{background:var(--card);border-radius:18px;padding:22px 20px;box-shadow:0 1px 0 var(--line),0 12px 32px -18px rgba(0,0,0,.35);position:relative}
+.ticket::before,.ticket::after{content:"";position:absolute;top:58px;width:22px;height:22px;border-radius:50%;background:var(--bg)}
+.ticket::before{right:-11px}.ticket::after{left:-11px}
+.tophead{display:flex;justify-content:space-between;align-items:center;padding-bottom:14px;margin-bottom:16px;border-bottom:2px dashed var(--line);font-size:14px;color:var(--mute)}
+.num{font-weight:700;color:var(--coral);font-size:15px}
+.tag{background:var(--soft);color:var(--teal);padding:3px 10px;border-radius:99px;font-size:13px;font-weight:700;white-space:nowrap}
+.bar{height:6px;background:var(--line);border-radius:9px;overflow:hidden;margin-bottom:18px}
+.bar i{display:block;height:100%;background:var(--coral);transition:width .35s}
+.q{font-size:21px;font-weight:700;line-height:1.5;margin:0 0 18px}
+.opts{display:grid;grid-gap:10px}
+button{font:inherit;color:inherit;cursor:pointer}
+.opt{text-align:right;background:var(--bg);border:2px solid var(--line);border-radius:14px;padding:13px 15px;min-height:52px;line-height:1.5;width:100%}
+.opt.sel{border-color:var(--teal);background:var(--soft)}
+.btn{display:inline-block;min-height:50px;padding:0 26px;border:0;border-radius:99px;background:var(--teal);color:#fff;font-weight:700;margin-top:18px}
+.btn:disabled{opacity:.35;cursor:default}
+.nav{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap}
+.back{background:none;border:0;color:var(--mute);min-height:44px;padding:0 6px;margin-top:18px;text-decoration:underline}
+.score{font-size:72px;font-weight:700;line-height:1;color:var(--coral)}
+.score small{font-size:22px;color:var(--mute);font-weight:400}
+.level{font-size:24px;font-weight:700;margin:8px 0 4px;color:var(--teal)}
+.meters{margin:22px 0 6px}
+.m{display:flex;align-items:center;margin-bottom:14px;font-size:15px}
+.m .n{width:9em;flex:none}
+.m .t{flex:1;height:14px;background:var(--line);border-radius:9px;overflow:hidden;margin:0 10px}
+.m .t i{display:block;height:100%;background:var(--teal);border-radius:9px;transition:width .8s}
+.m .v{color:var(--mute);white-space:nowrap;direction:ltr}
+.ticket.bare{background:none;box-shadow:none;padding:0}.ticket.bare::before,.ticket.bare::after{display:none}
+@media(max-width:520px){.m{flex-wrap:wrap}.m .n{width:100%}.m .t{margin-right:0}}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <h1>اختبر ذكاءك العاطفي</h1>
+  <p class="lead">١٠ مواقف من الحياة والشغل. اختار الرد اللي فعلاً رح تعمله، مو اللي لازم تعمله.</p>
+  <section class="ticket" id="app" aria-live="polite"></section>
+</main>
+<script>
+(function(){
+var AREAS=["الوعي بالذات","إدارة الذات","التحفيز الذاتي","التعاطف","المهارات الاجتماعية"];
+var Q=[
+{a:0,q:"نهارك ابتدا سيء: صار نقاش بالبيت ووصلت متأخر. أول مريض وقف قدامك. شو أقرب شي بتعمله؟",o:[
+["بركّز عالشغل وبحاول ما فكّر باللي صار",0],["بعترف لحالي إنو مزاجي متأثر من الصبح، وبنتبه ما يطلع على المريض",1],["بشرب قهوة وباخد دقيقة قبل ما بلّش",0],["بتعامل عادي، المريض ما إلو علاقة بمشاكلي",0]]},
+{a:0,q:"بنص حديث مع مرافق عم يعترض، حسّيت قلبك عم يدق وصوتك بلّش يعلى. شو بتعمل؟",o:[
+["بكمّل حديثي، لأنو معي حق بالموضوع",0],["بخلّص الحديث بسرعة لحتى ما يطول",0],["بنتبه إنو هي إشارات عصبية، وبوقّف لحظة وباخد نفس قبل ما كمّل",1],["بطلب من زميلي يكمّل عني",0]]},
+{a:1,q:"مريض رفع صوته قدام الكل: «إنتو ما بتعرفوا تشتغلوا!». شو بتعمل؟",o:[
+["بشرحله فوراً إنو التأخير مو من الاستقبال",0],["بطلب منه بلطف يوطّي صوته لأنو في مرضى",0],["بتركه يحكي لآخر كلمة بدون ما قاطعه، وبعدين برد",1],["بنادي المشرف يتعامل معه",0]]},
+{a:1,q:"مرافق ضرب عالمكتب وقال: «إذا ما فات هلأ، رح تشوف شو بعمل!». شو بتعمل؟",o:[
+["بكمّل أشرحله نظام الدور بهدوء لحتى يقتنع",0],["بدخّله لحتى ما تكبر المشكلة",0],["بوقّف النقاش، بحافظ على مسافة، وبطلب المشرف فوراً",1],["بقلّه بحزم إنو التهديد ما بيمشي هون",0]]},
+{a:2,q:"رجعلك ملف من الإدارة لأنو فيه خطأ منك. شو بتعمل؟",o:[
+["بصلّحه وبكمّل، صارت وخلصت",0],["بصلّحه، وبراجع شو اللي أدّى للخطأ لحتى ما يتكرر",1],["بشوف أول شي إذا الخطأ أصلاً من غيري",0],["بزعل من حالي، وبحاول انتبه أكتر",0]]},
+{a:2,q:"الإدارة قررت نظام جديد للحجز، وبالبداية رح يزيد الشغل. شو بتعمل؟",o:[
+["بطبّقه متل ما انطلب مني بالزبط",0],["بستنى لشوف إذا رح يمشي",0],["بتعلّمه منيح، وبدوّر كيف ممكن يخدم شغلي والمرضى",1],["بتعلّمه، بس بنبّه الإدارة إنو بيزيد الضغط",0]]},
+{a:3,q:"مريضة جاية لتعمل خزعة لكتلة بالثدي. باين عليها متوترة، وعم تسأل نفس الأسئلة أكتر من مرة. شو بتعمل؟",o:[
+["بعيدلها المعلومات بشكل واضح ومرتّب",0],["بطمّنها إنو الإجراء بسيط وكتير ناس بيعملوه",0],["بقلّها إنو طبيعي تكون قلقانة، وبسألها شو أكتر شي شاغل بالها",1],["بقلّها إنو كل المرضى بيتوتروا قبل الخزعة، وما في داعي للقلق",0]]},
+{a:3,q:"زميلك من الصبح ساكت، وغلط بكم شغلة مو من عادته. شو بتعمل؟",o:[
+["بصلّح وراه بدون ما أحرجه",0],["بنبّهه بلطف على الغلطات",0],["بسأله على جنب إذا في شي شاغله، وبعرض ساعده بشغلة محددة",1],["بخبّر المشرف لحتى ينتبهله",0]]},
+{a:4,q:"مريض سألك ليش الدكتور متأخر. شو بتقلّه؟",o:[
+["«الدكتور عنده حالة، شوي وبيوصل»",0],["«بعتذر عالتأخير، بسأل وبرجعلك»",0],["«بعتذر عالانتظار. عنده حالة طوّلت، وبتوقع حوالي ٢٠ دقيقة، وإذا ما بيناسبك منغيّر الموعد»",1],["«للأسف ما عندي معلومة، الدكتور ما بلّغنا»",0]]},
+{a:4,q:"شخص مُتَّصِل معصّب بخصوص فاتورة، وأول ما رديتي قال: «هي رابع مرة بتصل، وكل مرة بتحوّلوني لحدا!». شو بتعمل؟",o:[
+["بحوّله عالمحاسبة لأنو هي الجهة المسؤولة",0],["بعتذر وباخد رقمه، وبقلّه رح يتصلوا فيه",0],["بعتذر إنو تحوّل كذا مرة، بفهم مشكلته، وبشرحها أنا للمحاسبة قبل ما وصّله فيهن",1],["بوضّحله بلطف إنو الفواتير مو من اختصاص الاستقبال",0]]}
+];
+var MAXA=20, app=document.getElementById('app'), i=0, ans=[], order=[];
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+function shuffle(a){a=a.slice();for(var k=a.length-1;k>0;k--){var j=Math.floor(Math.random()*(k+1));var t=a[k];a[k]=a[j];a[j]=t;}return a;}
+function intro(){
+  app.className='ticket bare';
+  app.innerHTML='<button class="btn" id="go">يلّا نبلّش</button>';
+  document.getElementById('go').onclick=function(){i=0;ans=Q.map(function(){return null;});order=Q.map(function(q){return shuffle(q.o.map(function(_,k){return k;}));});app.className='ticket';show();};
+}
+function show(){
+  var it=Q[i], h='<div class="tophead"><span class="num">موقف '+(i+1)+' من '+Q.length+'</span></div>';
+  h+='<div class="bar"><i style="width:'+(i/Q.length*100)+'%"></i></div><p class="q">'+esc(it.q)+'</p><div class="opts">';
+  order[i].forEach(function(k){h+='<button class="opt'+(ans[i]===k?' sel':'')+'" data-k="'+k+'">'+esc(it.o[k][0])+'</button>';});
+  h+='</div><div class="nav"><button class="btn" id="next"'+(ans[i]===null?' disabled':'')+'>'+(i<Q.length-1?'التالي':'شوف نتيجتي')+'</button>';
+  if(i>0)h+='<button class="back" id="prev">رجوع</button>';
+  app.innerHTML=h+'</div>';
+  var opts=app.querySelectorAll('.opt');
+  Array.prototype.forEach.call(opts,function(b){b.onclick=function(){
+    ans[i]=+b.getAttribute('data-k');
+    Array.prototype.forEach.call(opts,function(x){x.className='opt'+(x===b?' sel':'');});
+    document.getElementById('next').disabled=false;
+  };});
+  document.getElementById('next').onclick=function(){if(ans[i]===null)return;i++;if(i<Q.length){show();window.scrollTo(0,0);}else result();};
+  var p=document.getElementById('prev');if(p)p.onclick=function(){i--;show();};
+}
+function result(){
+  var score=AREAS.map(function(){return 0;});
+  Q.forEach(function(q,j){score[q.a]+=q.o[ans[j]][1]*10;});
+  var tot=score.reduce(function(a,b){return a+b;},0), h='<div class="tophead"><span class="num">بطاقة النتيجة</span><span class="tag">خلصت ✓</span></div>';
+  h+='<div class="score">'+tot+'<small> / '+(Q.length*10)+'</small></div><div class="level">درجة الذكاء العاطفي</div><div class="meters">';
+  AREAS.forEach(function(a,j){h+='<div class="m"><span class="n">'+a+'</span><span class="t"><i style="width:0" data-w="'+(score[j]/MAXA*100)+'"></i></span><span class="v">'+score[j]+' / 20</span></div>';});
+  app.innerHTML=h+'</div><button class="btn" id="again">العب من جديد</button>';
+  setTimeout(function(){Array.prototype.forEach.call(app.querySelectorAll('.m i'),function(x){x.style.width=x.getAttribute('data-w')+'%';});},50);
+  document.getElementById('again').onclick=intro;
+  window.scrollTo(0,0);
+}
+intro();
+})();
+</script>
+</body>
+</html>
